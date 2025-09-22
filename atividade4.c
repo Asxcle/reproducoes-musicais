@@ -16,7 +16,7 @@ typedef struct
 void reproducoesSleepToken(SleepToken musicasToken[])
 {
   printf("============================================\n\n");
-  printf("Reproduções musicais de Sleep Token \n\n");
+  printf("Reproduções musicais de Sleep Token\n\n");
   printf("============================================\n");
 }
 
