@@ -7,18 +7,34 @@
 #define azul "\x1b[38;5;146m"
 #define reset "\x1b[0m"
 
+// Estrutura para armazenar informações das músicas do Sleep Token
 typedef struct
 {
   const char *nome;
   int reprodrucoes;
 } SleepToken;
-
-void reproducoesSleepToken(SleepToken musicasToken[])
+// Estrutura para armazenar informações das músicas do Matue
+typedef struct
 {
-  printf("============================================\n\n");
-  printf("Reproduções musicais de Sleep Token\n\n");
-  printf("============================================\n");
-}
+  const char *nome;
+  int reprodrucoes;
+} Matue;
+
+ListarMusicas(Matue musicasMatue[], SleepToken musicasToken[]){
+  int i;
+  printf("\nMúsicas do Sleep Token:\n");
+  for (i = 0; i < listaMusicas; i++)
+  {
+    printf("%d. %s - Reproduções: %d\n", i + 1, musicasToken[i].nome, musicasToken[i].reprodrucoes);
+  }
+
+  printf("\nMúsicas do Matue:\n");
+  for (i = 0; i < listaMusicas; i++)
+  {
+    printf("%d. %s - Reproduções: %d\n", i + 1, musicasMatue[i].nome, musicasMatue[i].reprodrucoes);
+  }
+
+} 
 
 int main()
 {
@@ -35,7 +51,19 @@ int main()
           {magenta "Look To Windward" reset, 0},
           {"Ascensionism", 0}};
 
+  Matue musicasMatue[listaMusicas] =
+      {
+          {azul "Quer Voar" reset, 0},
+          {"333", 0},
+          {"like this", 0},
+          {"A morte do autotune", 0},
+          {azul "Anos Luz" reset, 2},
+          {"melhor dia", 0},
+          {"M4", 0},
+          {"Cidade 2000", 0}
+      };
   int opcao;
+  
 
   do
   {
@@ -44,7 +72,7 @@ int main()
     printf("Menu de Audiência\n\n");
     printf("=======================================\n\n");
     printf("1 - Sleep Token\n");
-    printf("2 - \n");
+    printf("2 - Matheus Aguiar Brasileiro\n");
     printf("0 - Sair\n");
     printf("Opção: ");
     scanf("%d", &opcao);
@@ -54,6 +82,13 @@ int main()
     case 1:
       system("cls");
       reproducoesSleepToken(musicasToken);
+      break;
+    case 2:
+      system("cls");
+      reproducoesMatue(musicasMatue);
+      break;
+    
+    default:
       break;
     }
 
